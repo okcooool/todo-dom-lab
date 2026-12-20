@@ -119,6 +119,12 @@ list.addEventListener("click", (event) => {
   // TODO : si event.target a la classe "delete-btn" (classList.contains) :
   //   1. supprime son <li> parent  ->  event.target.closest("li").remove()
   //   2. updateCounter() et saveTodos()
+  
+    if (event.target.classList.contains("delete-btn")) {
+      event.target.closest("li").remove();
+      updateCounter();
+      saveTodos();
+    }
 });
 
 list.addEventListener("change", (event) => {
@@ -126,6 +132,15 @@ list.addEventListener("change", (event) => {
   //   1. bascule la classe "completed" sur son <li> :
   //        event.target.closest("li").classList.toggle("completed", event.target.checked)
   //   2. updateCounter() et saveTodos()
+
+  if (event.target.type === "checkbox") {
+    event.target.closest("li").classList.toggle(
+      "completed",
+      event.target.checked
+    );
+    updateCounter();
+    saveTodos();
+  }
 });
 
 
@@ -137,6 +152,11 @@ function updateCounter() {
 
   // TODO : écris le texte dans `counter` (textContent).
   //        Utilise "tâche restante" quand remaining vaut 0 ou 1, "tâches restantes" sinon.
+  if (remaining <= 1) {
+    counter.textContent = remaining + " tâche restante";
+  } else {
+    counter.textContent = remaining + " tâches restantes";
+  }
 }
 
 
@@ -146,6 +166,12 @@ clearBtn.addEventListener("click", () => {
   //        (forEach + remove())
 
   // TODO : updateCounter() et saveTodos()
+  list.querySelectorAll("li.completed").forEach((li) => {
+    li.remove();
+  });
+
+  updateCounter();
+  saveTodos();
 });
 
 
