@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TP DOM – Ma To-Do List</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>Ma To-Do List</h1>
+
+    <!-- The form: submitting it must add a task -->
+    <form id="todo-form" novalidate>
+      <label for="todo-input" class="sr-only">Nouvelle tâche</label>
+      <input id="todo-input" type="text" placeholder="Que faut-il faire ?" autocomplete="off" />
+      <button id="add-btn" type="submit">Ajouter</button>
+    </form>
+
+    <!-- Validation errors are displayed here -->
+    <p id="error-message" class="error" role="alert" hidden></p>
+
+    <!-- Tasks are displayed here -->
+    <ul id="todo-list"></ul>
+
+    <footer class="footer">
+      <span id="counter">0 tâche restante</span>
+      <button id="clear-completed" type="button">Supprimer les terminées</button>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
